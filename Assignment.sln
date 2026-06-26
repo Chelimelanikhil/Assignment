@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35825.156 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "assignment.client", "assignment.client\assignment.client.esproj", "{93F2C884-41A8-47EA-E235-9A1127FB22BD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Assignment.Server", "Assignment.Server\Assignment.Server.csproj", "{DE21F0B4-2515-44E2-BD5D-9F93C75DEBA1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{93F2C884-41A8-47EA-E235-9A1127FB22BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93F2C884-41A8-47EA-E235-9A1127FB22BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93F2C884-41A8-47EA-E235-9A1127FB22BD}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{93F2C884-41A8-47EA-E235-9A1127FB22BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{93F2C884-41A8-47EA-E235-9A1127FB22BD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{93F2C884-41A8-47EA-E235-9A1127FB22BD}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{DE21F0B4-2515-44E2-BD5D-9F93C75DEBA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE21F0B4-2515-44E2-BD5D-9F93C75DEBA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE21F0B4-2515-44E2-BD5D-9F93C75DEBA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE21F0B4-2515-44E2-BD5D-9F93C75DEBA1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {77341499-681A-47E1-BD36-A50552026D2B}
+	EndGlobalSection
+EndGlobal
