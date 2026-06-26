@@ -4,10 +4,7 @@ namespace Assignment.Server.Repositories.Interfaces
 {
     public interface IItemRepository
     {
-        // Staging Log
         Task SaveItemLogAsync(ItemLogEntity itemLog);
-
-        Task<ItemLogEntity?> GetItemLogAsync(Guid logId);
 
         Task<IEnumerable<ItemLogEntity>> GetPendingItemLogsAsync();
 
@@ -16,10 +13,11 @@ namespace Assignment.Server.Repositories.Interfaces
             string processStatus,
             string? processError);
 
-        // Item
-        Task UpsertItemAsync(ItemEntity item);
+        Task<int> UpsertItemAsync(ItemEntity item);
 
         Task SaveItemUomConversionAsync(
-            ItemUomConversionEntity conversion);
+            int itemId,
+            int uomId,
+            decimal conversionFactor);
     }
 }

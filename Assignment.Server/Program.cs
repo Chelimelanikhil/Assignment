@@ -1,18 +1,52 @@
+using Assignment.Server.BackgroundServices;
+using Assignment.Server.Repositories;
+using Assignment.Server.Repositories.Interfaces;
+using Assignment.Server.Services;
+using Assignment.Server.Services.Interfaces;
+using Assignment.Server.Validators;
+using Dapper;
+
 var builder = WebApplication.CreateBuilder(args);
+Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
 
-// Add services to the container.
-
+// Add services
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// Repositories
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+
+// Validators
+builder.Services.AddScoped<ICustomerValidator, CustomerValidator>();
+
+// Services
+builder.Services.AddScoped<ICustomerIngestionService, CustomerIngestionService>();
+
+builder.Services.AddScoped<ICustomerProcessorService, CustomerProcessorService>();
+
+builder.Services.AddHostedService<CustomerProcessorWorker>();
+builder.Services.AddScoped<IMasterRepository, MasterRepository>();
+
+
+
+builder.Services.AddScoped<IItemRepository, ItemRepository>();
+
+builder.Services.AddScoped<IItemValidator, ItemValidator>();
+
+builder.Services.AddScoped<IItemIngestionService, ItemIngestionService>();
+
+builder.Services.AddScoped<IItemProcessorService, ItemProcessorService>();
+
+builder.Services.AddHostedService<ItemProcessorWorker>();
+builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
+
+builder.Services.AddScoped<IDashboardService, DashboardService>();
+
 var app = builder.Build();
 
-app.UseDefaultFiles();
-app.UseStaticFiles();
-
-// Configure the HTTP request pipeline.
+// Configure pipeline
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -21,10 +55,11 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Add when authentication is implemented
+// app.UseAuthentication();
+
 app.UseAuthorization();
 
 app.MapControllers();
-
-app.MapFallbackToFile("/index.html");
 
 app.Run();

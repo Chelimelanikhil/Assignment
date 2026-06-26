@@ -2,16 +2,9 @@
 {
     public interface IMasterRepository
     {
-        // Customer Masters
+        Task<int> UpsertRegionAsync(string regionCode, string regionName);
 
-        Task<int> UpsertRegionAsync(
-            string regionCode,
-            string regionName);
-
-        Task<int> UpsertCityAsync(
-            string cityCode,
-            string cityName,
-            int regionId);
+        Task<int> UpsertCityAsync(string cityCode, string cityName, int regionId);
 
         Task<int> UpsertPaymentTermAsync(
             string paymentTermCode,
@@ -22,11 +15,9 @@
             string channelCode,
             string channelName);
 
-        // Item Masters
-
         Task<int> UpsertBrandAsync(
-            string brandCode,
-            string brandName);
+    string brandCode,
+    string brandName);
 
         Task<int> UpsertCategoryAsync(
             string categoryCode,
@@ -34,5 +25,7 @@
 
         Task<int> UpsertUomAsync(
             string uomCode);
+     
+
     }
 }

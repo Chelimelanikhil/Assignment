@@ -4,6 +4,7 @@ namespace Assignment.Server.Services.Interfaces
 {
     public interface IItemIngestionService
     {
-        Task<(bool Success, object Response, int StatusCode)> IngestAsync(ItemRequestDto request);
+        Task<(bool Success, object Response, int StatusCode)> IngestAsync(
+            ItemRequestDto request);
     }
 }
