@@ -595,4 +595,13 @@ Real-time monitoring dashboard.
 
 <img width="959" height="445" alt="image" src="https://github.com/user-attachments/assets/9832d61d-44ce-452c-9cf5-e5f492f2aea5" />
 
+<img width="954" height="354" alt="image" src="https://github.com/user-attachments/assets/46254438-6f3b-41b0-ad7d-db39757ae9cc" />
+<img width="956" height="440" alt="image" src="https://github.com/user-attachments/assets/e3393212-c75d-4d49-b33b-cf7291e6c8ac" />
+<img width="955" height="443" alt="image" src="https://github.com/user-attachments/assets/d393db8f-2e76-459f-97f4-dc45219528c8" />
+<img width="953" height="437" alt="image" src="https://github.com/user-attachments/assets/b6d352c3-35f9-46df-8e3a-73f922639526" />
+
+
+
+
+
 
