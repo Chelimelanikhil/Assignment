@@ -588,3 +588,11 @@ Assignment Project
 Master Data Ingestion & Monitoring Dashboard
 
 Developed using ASP.NET Core, SQL Server, React, Bootstrap, Dapper, and Recharts.
+
+## Dashboard
+
+Real-time monitoring dashboard.
+
+<img width="959" height="445" alt="image" src="https://github.com/user-attachments/assets/9832d61d-44ce-452c-9cf5-e5f492f2aea5" />
+
+
