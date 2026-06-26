@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
 import { getSummary } from "../api/dashboardApi";
+import { FaUsers, FaBoxOpen } from "react-icons/fa";
 
-function DomainBreakdown() {
+function DomainBreakdown({ refreshKey }) {
 
     const [summary, setSummary] = useState(null);
 
     useEffect(() => {
-
         loadSummary();
-
-    }, []);
+    }, [refreshKey]);
 
     const loadSummary = async () => {
 
@@ -31,101 +30,155 @@ function DomainBreakdown() {
     if (!summary)
         return null;
 
+    const customerApi =
+        summary.customerRequests === 0
+            ? 0
+            : ((summary.customerApiSuccess / summary.customerRequests) * 100).toFixed(0);
+
+    const customerProcess =
+        summary.customerRequests === 0
+            ? 0
+            : ((summary.customerProcessed / summary.customerRequests) * 100).toFixed(0);
+
+    const itemApi =
+        summary.itemRequests === 0
+            ? 0
+            : ((summary.itemApiSuccess / summary.itemRequests) * 100).toFixed(0);
+
+    const itemProcess =
+        summary.itemRequests === 0
+            ? 0
+            : ((summary.itemProcessed / summary.itemRequests) * 100).toFixed(0);
+
     return (
 
-        <div className="card shadow-sm border-0 h-100">
+        <div className="domain-card">
 
-            <div className="card-header bg-white">
+            <div className="card-header-custom">
 
-                <h5 className="mb-0">
-
-                    Domain Breakdown
-
-                </h5>
+                <h4>Domain Performance</h4>
 
             </div>
 
-            <div className="card-body">
+            <div className="domain-section">
 
-                <table className="table table-bordered align-middle">
+                <div className="domain-title">
 
-                    <thead className="table-light">
+                    <FaUsers className="domain-icon customer" />
 
-                        <tr>
+                    <div>
 
-                            <th>Domain</th>
+                        <h5>Customer APIs</h5>
 
-                            <th>Total Requests</th>
+                        <small>{summary.customerRequests} Requests</small>
 
-                            <th>API Success</th>
+                    </div>
 
-                            <th>Processing Success</th>
+                </div>
 
-                        </tr>
+                <div className="metric">
 
-                    </thead>
+                    <div className="metric-header">
 
-                    <tbody>
+                        <span>API Success</span>
 
-                        <tr>
+                        <span>{customerApi}%</span>
 
-                            <td>
+                    </div>
 
-                                Customer
+                    <div className="progress">
 
-                            </td>
+                        <div
+                            className="progress-bar bg-success"
+                            style={{ width: `${customerApi}%` }}
+                        />
 
-                            <td>
+                    </div>
 
-                                {summary.customerRequests}
+                </div>
 
-                            </td>
+                <div className="metric">
 
-                            <td>
+                    <div className="metric-header">
 
-                                {summary.customerApiSuccess}
+                        <span>Processing Success</span>
 
-                            </td>
+                        <span>{customerProcess}%</span>
 
-                            <td>
+                    </div>
 
-                                {summary.customerProcessed}
+                    <div className="progress">
 
-                            </td>
+                        <div
+                            className="progress-bar bg-primary"
+                            style={{ width: `${customerProcess}%` }}
+                        />
 
-                        </tr>
+                    </div>
 
-                        <tr>
+                </div>
 
-                            <td>
+            </div>
 
-                                Item
+            <hr />
 
-                            </td>
+            <div className="domain-section">
 
-                            <td>
+                <div className="domain-title">
 
-                                {summary.itemRequests}
+                    <FaBoxOpen className="domain-icon item" />
 
-                            </td>
+                    <div>
 
-                            <td>
+                        <h5>Item APIs</h5>
 
-                                {summary.itemApiSuccess}
+                        <small>{summary.itemRequests} Requests</small>
 
-                            </td>
+                    </div>
 
-                            <td>
+                </div>
 
-                                {summary.itemProcessed}
+                <div className="metric">
 
-                            </td>
+                    <div className="metric-header">
 
-                        </tr>
+                        <span>API Success</span>
 
-                    </tbody>
+                        <span>{itemApi}%</span>
 
-                </table>
+                    </div>
+
+                    <div className="progress">
+
+                        <div
+                            className="progress-bar bg-warning"
+                            style={{ width: `${itemApi}%` }}
+                        />
+
+                    </div>
+
+                </div>
+
+                <div className="metric">
+
+                    <div className="metric-header">
+
+                        <span>Processing Success</span>
+
+                        <span>{itemProcess}%</span>
+
+                    </div>
+
+                    <div className="progress">
+
+                        <div
+                            className="progress-bar bg-info"
+                            style={{ width: `${itemProcess}%` }}
+                        />
+
+                    </div>
+
+                </div>
 
             </div>
 

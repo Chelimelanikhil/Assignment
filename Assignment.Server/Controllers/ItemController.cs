@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Assignment.Server.Controllers
 {
     [ApiController]
-    [Route("api/v1/items")]
+    [Route("api/items")]
     public class ItemController : ControllerBase
     {
         private readonly IItemIngestionService _itemIngestionService;

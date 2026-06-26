@@ -1,7 +1,14 @@
 import { useEffect, useState } from "react";
+import {
+    FaDatabase,
+    FaUsers,
+    FaBox,
+    FaCheckCircle
+} from "react-icons/fa";
+
 import { getSummary } from "../api/dashboardApi";
 
-function SummaryCards() {
+function SummaryCards({ refreshKey }) {
 
     const [summary, setSummary] = useState({
         totalRequests: 0,
@@ -11,10 +18,8 @@ function SummaryCards() {
     });
 
     useEffect(() => {
-
         loadSummary();
-
-    }, []);
+    }, [refreshKey]);
 
     const loadSummary = async () => {
 
@@ -38,75 +43,81 @@ function SummaryCards() {
             ? 0
             : (
                 (summary.apiSuccess / summary.totalRequests) * 100
-            ).toFixed(2);
+            ).toFixed(1);
+
+    const cards = [
+
+        {
+            title: "Total Requests",
+            value: summary.totalRequests,
+            icon: <FaDatabase />,
+            color: "#2563EB"
+        },
+
+        {
+            title: "Customer APIs",
+            value: summary.customerRequests,
+            icon: <FaUsers />,
+            color: "#16A34A"
+        },
+
+        {
+            title: "Item APIs",
+            value: summary.itemRequests,
+            icon: <FaBox />,
+            color: "#F59E0B"
+        },
+
+        {
+            title: "Success Rate",
+            value: `${successRate}%`,
+            icon: <FaCheckCircle />,
+            color: "#8B5CF6"
+        }
+
+    ];
 
     return (
 
-        <div className="row">
+        <div className="summary-grid">
 
-            <div className="col-md-3">
+            {
+                cards.map((card, index) => (
 
-                <div className="card">
+                    <div
+                        key={index}
+                        className="summary-card"
+                        style={{
+                            background: `linear-gradient(135deg, ${card.color}, ${card.color}CC)`
+                        }}
+                    >
 
-                    <div className="card-body">
+                        <div>
 
-                        <h6>Total Requests</h6>
+                            <div className="summary-title">
 
-                        <h2>{summary.totalRequests}</h2>
+                                {card.title}
 
-                    </div>
+                            </div>
 
-                </div>
+                            <div className="summary-value">
 
-            </div>
+                                {card.value}
 
-            <div className="col-md-3">
+                            </div>
 
-                <div className="card">
+                        </div>
 
-                    <div className="card-body">
+                        <div className="summary-icon">
 
-                        <h6>Customer Requests</h6>
+                            {card.icon}
 
-                        <h2>{summary.customerRequests}</h2>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div className="col-md-3">
-
-                <div className="card">
-
-                    <div className="card-body">
-
-                        <h6>Item Requests</h6>
-
-                        <h2>{summary.itemRequests}</h2>
+                        </div>
 
                     </div>
 
-                </div>
-
-            </div>
-
-            <div className="col-md-3">
-
-                <div className="card">
-
-                    <div className="card-body">
-
-                        <h6>API Success Rate</h6>
-
-                        <h2>{successRate}%</h2>
-
-                    </div>
-
-                </div>
-
-            </div>
+                ))
+            }
 
         </div>
 

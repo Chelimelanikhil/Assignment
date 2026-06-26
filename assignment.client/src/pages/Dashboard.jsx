@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import Header from "../components/Header";
 import SummaryCards from "../components/SummaryCards";
 import DomainBreakdown from "../components/DomainBreakdown";
@@ -6,35 +8,58 @@ import ProcessingChart from "../components/ProcessingChart";
 import LogsTable from "../components/LogsTable";
 
 function Dashboard() {
+
+    const [refreshKey, setRefreshKey] = useState(0);
+
+    const refreshDashboard = () => {
+
+        setRefreshKey(prev => prev + 1);
+
+    };
+
     return (
+
         <div className="container-fluid p-4">
 
             <Header />
 
-            <SummaryCards />
+            <SummaryCards refreshKey={refreshKey} />
 
             <div className="row mt-4">
 
                 <div className="col-lg-6">
-                    <DomainBreakdown />
+
+                    <DomainBreakdown refreshKey={refreshKey} />
+
                 </div>
 
                 <div className="col-lg-6">
-                    <ApiStatusChart />
+
+                    <ApiStatusChart refreshKey={refreshKey} />
+
                 </div>
 
             </div>
 
             <div className="mt-4">
-                <ProcessingChart />
+
+                <ProcessingChart refreshKey={refreshKey} />
+
             </div>
 
             <div className="mt-4">
-                <LogsTable />
+
+                <LogsTable
+                    refreshKey={refreshKey}
+                    onRefresh={refreshDashboard}
+                />
+
             </div>
 
         </div>
+
     );
+
 }
 
 export default Dashboard;

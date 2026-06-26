@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Assignment.Server.Controllers
 {
     [ApiController]
-    [Route("api/v1/customers")]
+    [Route("api/customers")]
     public class CustomerController : ControllerBase
     {
         private readonly ICustomerIngestionService _service;

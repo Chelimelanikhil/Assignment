@@ -8,15 +8,17 @@ import {
     ResponsiveContainer
 } from "recharts";
 
+import { FaCloudUploadAlt } from "react-icons/fa";
 import { getSummary } from "../api/dashboardApi";
 
-function ApiStatusChart() {
+function ApiStatusChart({ refreshKey }) {
 
     const [data, setData] = useState([]);
+    const [summary, setSummary] = useState(null);
 
     useEffect(() => {
         loadData();
-    }, []);
+    }, [refreshKey]);
 
     const loadData = async () => {
 
@@ -24,14 +26,18 @@ function ApiStatusChart() {
 
             const response = await getSummary();
 
+            setSummary(response.data);
+
             setData([
                 {
-                    name: "Success (202)",
-                    value: response.data.apiSuccess
+                    name: "Success",
+                    value: response.data.apiSuccess,
+                    color: "#22C55E"
                 },
                 {
-                    name: "Failure (400)",
-                    value: response.data.apiFailure
+                    name: "Failed",
+                    value: response.data.apiFailure,
+                    color: "#EF4444"
                 }
             ]);
 
@@ -44,25 +50,73 @@ function ApiStatusChart() {
 
     };
 
-    const COLORS = ["#198754", "#dc3545"];
-
     return (
 
-        <div className="card shadow-sm border-0">
+        <div className="api-card">
 
-            <div className="card-header bg-white">
+            <div className="api-header">
 
-                <h5 className="mb-0">
-                    Ingestion Status Matrix
-                </h5>
+                <div>
+
+                    <h4>
+
+                        <FaCloudUploadAlt className="me-2 text-primary" />
+
+                        API Ingestion Status
+
+                    </h4>
+
+                    <small>
+
+                        HTTP Response Overview
+
+                    </small>
+
+                </div>
 
             </div>
 
-            <div className="card-body">
+            <div className="status-summary">
+
+                <div className="status-box success">
+
+                    <span className="status-number">
+
+                        {summary?.apiSuccess ?? 0}
+
+                    </span>
+
+                    <span>
+
+                        Success
+
+                    </span>
+
+                </div>
+
+                <div className="status-box error">
+
+                    <span className="status-number">
+
+                        {summary?.apiFailure ?? 0}
+
+                    </span>
+
+                    <span>
+
+                        Failed
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div className="pie-wrapper">
 
                 <ResponsiveContainer
                     width="100%"
-                    height={300}
+                    height={280}
                 >
 
                     <PieChart>
@@ -71,21 +125,23 @@ function ApiStatusChart() {
                             data={data}
                             dataKey="value"
                             nameKey="name"
-                            cx="50%"
-                            cy="50%"
-                            outerRadius={90}
+                            innerRadius={70}
+                            outerRadius={100}
+                            paddingAngle={5}
                             label
                         >
 
                             {
+
                                 data.map((entry, index) => (
 
                                     <Cell
                                         key={index}
-                                        fill={COLORS[index]}
+                                        fill={entry.color}
                                     />
 
                                 ))
+
                             }
 
                         </Pie>

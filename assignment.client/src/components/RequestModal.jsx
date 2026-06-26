@@ -1,89 +1,136 @@
+import {
+    FaTimes,
+    FaFileCode,
+    FaDatabase,
+    FaCalendarAlt
+} from "react-icons/fa";
+
 function RequestModal({ data, onClose }) {
 
-    if (!data)
-        return null;
+    if (!data) return null;
 
     return (
 
-        <div
-            className="modal fade show"
-            style={{
-                display: "block",
-                background: "rgba(0,0,0,.5)"
-            }}
-        >
+        <div className="custom-modal-overlay">
 
-            <div className="modal-dialog modal-lg">
+            <div className="custom-modal">
 
-                <div className="modal-content">
+                <div className="custom-modal-header">
 
-                    <div className="modal-header">
+                    <div>
 
-                        <h5>
+                        <h3>
 
-                            Raw Request
+                            <FaFileCode className="me-2 text-primary" />
 
-                        </h5>
+                            Request Details
 
-                        <button
-                            className="btn-close"
-                            onClick={onClose}
-                        />
+                        </h3>
+
+                        <small>
+
+                            Raw API Request Payload
+
+                        </small>
 
                     </div>
 
-                    <div className="modal-body">
+                    <button
+                        className="close-modal-btn"
+                        onClick={onClose}
+                    >
 
-                        <p>
+                        <FaTimes />
 
-                            <b>Reference ID : </b>
+                    </button>
 
-                            {data.referenceId}
+                </div>
 
-                        </p>
+                <div className="modal-summary">
 
-                        <p>
+                    <div className="summary-item">
 
-                            <b>Domain : </b>
+                        <FaDatabase className="text-primary" />
 
-                            {data.domain}
+                        <div>
 
-                        </p>
+                            <span>Reference ID</span>
 
-                        <pre
-                            style={{
-                                background: "#f8f9fa",
-                                padding: 15,
-                                borderRadius: 8,
-                                maxHeight: 400,
-                                overflow: "auto"
-                            }}
-                        >
+                            <strong>
 
-                            {
-                                JSON.stringify(
-                                    data.rawPayload,
-                                    null,
-                                    4
-                                )
-                            }
+                                {data.referenceId}
 
-                        </pre>
+                            </strong>
+
+                        </div>
 
                     </div>
 
-                    <div className="modal-footer">
+                    <div className="summary-item">
 
-                        <button
-                            className="btn btn-secondary"
-                            onClick={onClose}
-                        >
+                        <FaCalendarAlt className="text-success" />
 
-                            Close
+                        <div>
 
-                        </button>
+                            <span>Domain</span>
+
+                            <strong>
+
+                                {data.domain}
+
+                            </strong>
+
+                        </div>
 
                     </div>
+
+                </div>
+
+                <div className="json-viewer">
+
+                    <div className="json-header">
+
+                        JSON Payload
+
+                    </div>
+
+                    <pre>
+
+                        {
+                            (() => {
+
+                                try {
+
+                                    return JSON.stringify(
+                                        JSON.parse(data.rawPayload),
+                                        null,
+                                        4
+                                    );
+
+                                }
+                                catch {
+
+                                    return data.rawPayload;
+
+                                }
+
+                            })()
+                        }
+
+                    </pre>
+
+                </div>
+
+                <div className="custom-modal-footer">
+
+                    <button
+                        className="close-btn"
+                        onClick={onClose}
+                    >
+
+                        Close
+
+                    </button>
 
                 </div>
 

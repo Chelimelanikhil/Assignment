@@ -3,15 +3,22 @@ import { FaEye, FaSearch } from "react-icons/fa";
 import RequestModal from "./RequestModal";
 import {
     getCustomerLogs,
-    getItemLogs
+    getItemLogs,
+    getLogDetails,
+    postCustomer,
+    postItem
 } from "../api/dashboardApi";
-import { getLogDetails } from "../api/dashboardApi";
+import JsonEditorModal from "./JsonEditorModal";
+import { FaPlus, FaUsers, FaBoxOpen } from "react-icons/fa";
 
-function LogsTable() {
+function LogsTable({ refreshKey, onRefresh }) {
 
     const [filter, setFilter] = useState("All");
     const [search, setSearch] = useState("");
     const [selectedLog, setSelectedLog] = useState(null);
+    const [showCustomerEditor, setShowCustomerEditor] = useState(false);
+
+    const [showItemEditor, setShowItemEditor] = useState(false);
 
     const [logs, setLogs] = useState([]);
 
@@ -101,231 +108,282 @@ function LogsTable() {
     };
     console.log(logs);
 
-    return (
+   return (
 
-        <>
+    <>
 
-            <div className="card shadow-sm border-0">
+        <div className="logs-card">
 
-                <div className="card-header bg-white">
+               <div className="logs-header">
 
-                    <div className="row align-items-center">
+                   <div>
 
-                        <div className="col-md-3">
+                       <h3>
 
-                            <h5 className="mb-0">
+                           Request Logs
 
-                                Request Logs
+                       </h3>
 
-                            </h5>
+                       <small>
 
-                        </div>
+                           Customer & Item API Requests
 
-                        <div className="col-md-3">
+                       </small>
 
-                            <select
-                                className="form-select"
-                                value={filter}
-                                onChange={(e) =>
-                                    setFilter(e.target.value)
-                                }
-                            >
+                   </div>
 
-                                <option>All</option>
 
-                                <option>Customer</option>
+                   <div className="logs-buttons">
 
-                                <option>Item</option>
+                       <button
+                           className="customer-btn"
+                           onClick={() => setShowCustomerEditor(true)}
+                       >
 
-                            </select>
+                           <FaPlus />
 
-                        </div>
+                           <FaUsers />
 
-                        <div className="col-md-6">
+                           <span>New Customer</span>
 
-                            <div className="input-group">
+                       </button>
 
-                                <span className="input-group-text">
+                       <button
+                           className="item-btn"
+                           onClick={() => setShowItemEditor(true)}
+                       >
 
-                                    <FaSearch />
+                           <FaPlus />
 
-                                </span>
+                           <FaBoxOpen />
 
-                                <input
-                                    type="text"
-                                    className="form-control"
-                                    placeholder="Search Reference ID..."
-                                    value={search}
-                                    onChange={(e) =>
-                                        setSearch(e.target.value)
-                                    }
-                                />
+                           <span>New Item</span>
 
-                            </div>
+                       </button>
 
-                        </div>
+                   </div>
 
-                    </div>
+               </div>
 
-                </div>
+               <div className="logs-toolbar d-flex gap-4">
 
-                <div className="card-body table-responsive">
+                   <div className="search-box">
 
-                    <table className="table table-hover align-middle">
+                       <FaSearch />
 
-                        <thead className="table-light">
+                       <input
+                           type="text"
+                           placeholder="Search Reference ID..."
+                           value={search}
+                           onChange={(e) => setSearch(e.target.value)}
+                       />
 
-                            <tr>
+                   </div>
 
-                                <th>Reference ID</th>
+                   <select
+                       className="filter-dropdown"
+                       value={filter}
+                       onChange={(e) => setFilter(e.target.value)}
+                   >
 
-                                <th>Domain</th>
+                       <option>All</option>
+                       <option>Customer</option>
+                       <option>Item</option>
 
-                                <th>Received Time</th>
+                   </select>
 
-                                <th>API Status</th>
+               </div>
 
-                                <th>Validation</th>
+            <div className="table-responsive">
 
-                                <th>Processing</th>
+                <table className="logs-table">
 
-                                <th>Raw Request</th>
+                    <thead>
 
-                            </tr>
+                        <tr>
 
-                        </thead>
+                            <th>Reference ID</th>
 
-                        <tbody>
+                            <th>Domain</th>
 
-                            {
+                            <th>Date</th>
 
-                                filteredLogs.map(log => (
+                            <th>API</th>
 
-                                    <tr
-                                        key={log.referenceId}
-                                    >
+                            <th>Validation</th>
 
-                                        <td>
+                            <th>Status</th>
+
+                            <th></th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {
+
+                            filteredLogs.map(log=>(
+
+                                <tr key={log.referenceId}>
+
+                                    <td>
+
+                                        <span className="reference">
 
                                             {log.referenceId}
 
-                                        </td>
+                                        </span>
 
-                                        <td>
+                                    </td>
+
+                                    <td>
+
+                                        <span className={
+                                            log.domain==="Customer"
+                                            ?
+                                            "domain customer"
+                                            :
+                                            "domain item"
+                                        }>
 
                                             {log.domain}
 
-                                        </td>
+                                        </span>
 
-                                        <td>
+                                    </td>
 
-                                            {new Date(log.requestTime).toLocaleDateString("en-GB")}
+                                    <td>
 
-                                        </td>
+                                        {new Date(log.requestTime)
+                                        .toLocaleDateString("en-GB")}
 
-                                        <td>
+                                    </td>
 
-                                            {
-                                                log.apiStatus === 202 ?
+                                    <td>
 
-                                                    <span className="badge bg-success">
+                                        {
 
-                                                        202
+                                            log.httpStatus
 
-                                                    </span>
 
-                                                    :
+                                        }
 
-                                                    <span className="badge bg-danger">
+                                    </td>
 
-                                                        400
+                                    <td>
 
-                                                    </span>
+                                        {
 
+                                            log.validationDetails
+
+                                            ?
+
+                                            <span className="validation-error">
+
+                                                {log.validationDetails}
+
+                                            </span>
+
+                                            :
+
+                                            <span className="validation-ok">
+
+                                                No Errors
+
+                                            </span>
+
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        {
+
+                                            log.processStatus
+
+
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        <button
+                                            className="view-button"
+                                            onClick={() =>
+                                                openDetails(log.referenceId)
                                             }
+                                        >
 
-                                        </td>
+                                            <FaEye/>
 
-                                        <td>
+                                        </button>
 
-                                           
-                                                {log.validationDetails ?? "N/A"}
+                                    </td>
 
-                                        </td>
+                                </tr>
 
-                                        <td>
+                            ))
 
-                                            {
+                        }
 
-                                                log.processingStatus === "PROCESSED" ?
+                    </tbody>
 
-                                                    <span className="badge bg-success">
-
-                                                        PROCESSED
-
-                                                    </span>
-
-                                                    :
-
-                                                    log.processingStatus === "PENDING" ?
-
-                                                        <span className="badge bg-warning text-dark">
-
-                                                            PENDING
-
-                                                        </span>
-
-                                                        :
-
-                                                        <span className="badge bg-danger">
-
-                                                            ERROR
-
-                                                        </span>
-
-                                            }
-
-                                        </td>
-
-                                        <td>
-
-                                            <button
-                                                className="btn btn-outline-primary btn-sm"
-                                                onClick={() => openDetails(log.referenceId)}
-                                            >
-
-                                                <FaEye />
-
-                                                {" "}View
-
-                                            </button>
-
-                                        </td>
-
-                                    </tr>
-
-                                ))
-
-                            }
-
-                        </tbody>
-
-                    </table>
-
-                </div>
+                </table>
 
             </div>
 
-            <RequestModal
-                data={selectedLog}
-                onClose={() =>
-                    setSelectedLog(null)
-                }
-            />
+        </div>
 
-        </>
+        <RequestModal
+            data={selectedLog}
+            onClose={() =>
+                setSelectedLog(null)
+            }
+           />
+           <JsonEditorModal
 
-    );
+               title="New Customer Request"
+
+               open={showCustomerEditor}
+
+               onClose={() => setShowCustomerEditor(false)}
+
+               onSubmit={async (payload) => {
+
+                   await postCustomer(payload);
+
+                   loadLogs();
+                   onRefresh();
+
+               }}
+
+           />
+
+           <JsonEditorModal
+
+               title="New Item Request"
+
+               open={showItemEditor}
+
+               onClose={() => setShowItemEditor(false)}
+
+               onSubmit={async (payload) => {
+                   console.log(payload);
+                   await postItem(payload);
+
+                   loadLogs();
+                   onRefresh();
+               }}
+
+           />
+
+    </>
+
+);
 
 }
 

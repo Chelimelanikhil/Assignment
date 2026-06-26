@@ -12,3 +12,9 @@ export const getItemLogs = () => api.get("/dashboard/items");
 
 export const getLogDetails = (id) =>
     api.get(`/dashboard/details/${id}`);
+
+export const postCustomer = (payload) =>
+    api.post("/customers/ingest", payload);
+
+export const postItem = (payload) =>
+    api.post("/items/ingest", payload);
